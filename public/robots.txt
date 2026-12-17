@@ -1,4 +1,4 @@
-# robots.txt - www.dropsite.com
+# robots.txt - www.dropsite.shop
 #
 # Crawl rules for search engines. Allow/Disallow control crawling, not
 # indexing: a Disallow only stops a URL being fetched, and pages that must
@@ -19,4 +19,4 @@ Disallow: /login
 Disallow: /signup
 
 # ---------------------------------------------------------------- sitemap
-Sitemap: https://www.dropsite.com/sitemap.xml
+Sitemap: https://www.dropsite.shop/sitemap.xml
