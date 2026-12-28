@@ -16,7 +16,7 @@ export const Pricing = () => {
         'Basic AI builder',
         'Standard templates',
         'Community support',
-        'Weekly branding'
+        'dropsite branding'
       ]
     },
     {
@@ -26,7 +26,7 @@ export const Pricing = () => {
       period: '/month',
       buttonText: 'Request a Demo',
       isPrimary: true,
-      badge: 'MOST POPULAR',
+      badge: 'RECOMMENDED',
       features: [
         '10 websites',
         'Advanced AI features',
@@ -62,8 +62,8 @@ export const Pricing = () => {
     <section className="pricing" id="pricing">
       <div className="container">
         <div className="pricing-header">
-          <h2>Simple, Transparent Pricing</h2>
-          <p className="pricing-subtitle">Choose the plan that's right for you</p>
+          <h2>Planned Pricing</h2>
+          <p className="pricing-subtitle">These are the prices we plan to launch with. Nothing is on sale yet.</p>
         </div>
 
         <div className="pricing-grid">

@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
-import { Link } from 'react-router-dom'
-import { ArrowRight, CheckCircle2, Lock, Mail, Phone, User } from 'lucide-react'
+import { Link, useLocation } from 'react-router-dom'
+import { ArrowRight, CheckCircle2, Globe, Lock, Mail, Phone, User } from 'lucide-react'
+import { mailTo, site } from '@/lib/site'
 import './Auth.css'
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -15,9 +16,10 @@ export const RequestDemo = () => {
   const [fullName, setFullName] = useState('')
   const [workEmail, setWorkEmail] = useState('')
   const [phoneNumber, setPhoneNumber] = useState('')
+  const { state } = useLocation()
+  const [idea, setIdea] = useState<string>(state?.idea ?? '')
   const [errors, setErrors] = useState<DemoErrors>({})
   const [submitted, setSubmitted] = useState(false)
-  const [note, setNote] = useState<string | null>(null)
 
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault()
@@ -39,48 +41,55 @@ export const RequestDemo = () => {
 
     setErrors(next)
 
-    if (Object.keys(next).length > 0) {
-      setNote(null)
-      return
-    }
+    if (Object.keys(next).length > 0) return
 
+    window.location.href = demoEmail
     setSubmitted(true)
-    setNote(null)
   }
+
+  const demoEmail = mailTo(
+    'Demo request',
+    [
+      `Name: ${fullName.trim()}`,
+      `Email: ${workEmail.trim()}`,
+      `Phone: ${phoneNumber.trim()}`,
+      `Website idea: ${idea.trim() || 'Not given'}`,
+    ].join('\r\n'),
+  )
 
   return (
     <div className="auth-page demo-page">
-      <div className="auth-shell">
+      <main className="auth-shell">
         <aside className="auth-aside">
           <span className="auth-pill">Request a Demo</span>
           <h2>
             Ready to transform how you <span className="gradient-text">build websites?</span>
           </h2>
           <p>
-            Fill out the form below and we'll show you how dropsite can help you build and publish
-            stunning websites in minutes. Our team will get back to you within 24 hours.
+            The builder is not open to the public yet. Tell us what you want to build and ask to see how
+            dropsite is designed to do it. Our team will get back to you within 24 hours.
           </p>
           <ul className="auth-points">
             <li>
               <CheckCircle2 className="auth-tick" size={18} />
-              Personalized 1-on-1 walkthrough of the AI site builder.
+              A one-to-one conversation about the site you need.
             </li>
             <li>
               <CheckCircle2 className="auth-tick" size={18} />
-              Tailored plans and custom solutions for your business or agency.
+              A clear answer on what is ready and what is still planned.
             </li>
             <li>
               <CheckCircle2 className="auth-tick" size={18} />
-              Dedicated 24-hour turnaround on all questions and onboarding.
+              No payment and no account needed.
             </li>
           </ul>
           <p className="auth-trust">
             <Lock size={14} />
-            Your details are encrypted and strictly confidential.
+            This form stores nothing. Your answers go only into the email you send us.
           </p>
         </aside>
 
-        <main className="auth-card">
+        <section className="auth-card">
           <div className="auth-brand">
             <Link to="/" className="auth-brand-link">
               <img src="/logo.jpeg" alt="" className="auth-brand-logo" />
@@ -96,17 +105,18 @@ export const RequestDemo = () => {
             Ready to transform how you <span className="gradient-text">build websites?</span>
           </h1>
           <p className="auth-lede">
-            Fill out the form below and we'll help you find the right solution for your website. Our
-            team will get back to you within 24 hours.
+            The builder is not open to the public yet. Fill in the form and it will open an email to our
+            team with your answers, ready to send. We will get back to you within 24 hours.
           </p>
 
           {submitted ? (
             <div className="demo-success">
               <CheckCircle2 className="demo-success-icon" size={48} />
-              <h3>Demo Request Received!</h3>
+              <h3>One step left: send the email</h3>
               <p>
-                Thank you, <strong>{fullName}</strong>. We've received your request and our team
-                will get back to you at <strong>{workEmail}</strong> within 24 hours.
+                We opened an email to <strong>{site.email}</strong> with your details filled in. Press
+                send in your email app to deliver it. If nothing opened,{' '}
+                <a href={demoEmail}>open the email again</a> or write to that address.
               </p>
               <Link to="/" className="auth-submit demo-home-btn">
                 Return to Homepage
@@ -175,20 +185,30 @@ export const RequestDemo = () => {
                 {errors.phone && <p className="auth-error">{errors.phone}</p>}
               </div>
 
+              <div className="auth-field">
+                <label className="auth-label" htmlFor="demo-idea">
+                  What would you like to build? (optional)
+                </label>
+                <div className="auth-control">
+                  <Globe size={16} />
+                  <input
+                    id="demo-idea"
+                    type="text"
+                    value={idea}
+                    onChange={(event) => setIdea(event.target.value)}
+                    placeholder="A restaurant website with a menu"
+                  />
+                </div>
+              </div>
+
               <button type="submit" className="auth-submit">
                 Request a Demo
                 <ArrowRight size={18} />
               </button>
-
-              {note && (
-                <p className="auth-note" role="status">
-                  {note}
-                </p>
-              )}
             </form>
           )}
-        </main>
-      </div>
+        </section>
+      </main>
     </div>
   )
 }

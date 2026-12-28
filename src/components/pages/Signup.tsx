@@ -60,7 +60,7 @@ export const Signup = () => {
      * No account service is connected yet: the form validates, then says so
      * rather than pretending an account was created.
      */
-    setNote('Accounts are not live yet - email support@dropsite.com and we will set yours up.')
+    setNote('Accounts are not live yet - email hello@dropsite.shop and we will set yours up.')
   }
 
   return (

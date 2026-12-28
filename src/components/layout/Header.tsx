@@ -16,12 +16,13 @@ export const Header = () => {
           <div className="logo">
             <Link to="/" className="logo-link">
               <img src="/logo.jpeg" alt="dropsite logo" className="header-logo-img" />
-              <h1>dropsite</h1>
+              <span className="logo-name">dropsite</span>
             </Link>
           </div>
 
           {/* Desktop Navigation */}
           <nav className="nav-desktop">
+            <Link to="/products" className="nav-link">Products</Link>
             <a href="/#features" className="nav-link">Features</a>
             <a href="/#how-it-works" className="nav-link">How it works</a>
             <a href="/#pricing" className="nav-link">Pricing</a>
@@ -46,6 +47,11 @@ export const Header = () => {
                 align="end"
                 sideOffset={8}
               >
+                <DropdownMenuItem asChild>
+                  <Link to="/products" className="dropdown-nav-link">
+                    Products
+                  </Link>
+                </DropdownMenuItem>
                 <DropdownMenuItem asChild>
                   <a href="/#features" className="dropdown-nav-link">
                     Features

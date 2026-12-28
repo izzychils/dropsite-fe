@@ -1,3 +1,4 @@
+import { mailTo, site } from '@/lib/site'
 import './PrivacyPolicy.css'
 
 export const TermsOfUse = () => {
@@ -6,14 +7,15 @@ export const TermsOfUse = () => {
       <div className="container">
         <div className="legal-header">
           <h1>Terms of Use</h1>
-          <p className="last-updated">Last Updated: December 2024</p>
+          <p className="last-updated">Last updated: {site.lastUpdated}</p>
         </div>
 
         <div className="legal-content">
           <div className="legal-intro">
             <p>
-              These Terms of Use govern your use of dropsite, including the AI builder, the drag-and-drop editor, 
-              hosting and any related tools. By using dropsite you agree to them.
+              These Terms of Use govern your use of the dropsite website. The builder is not open to the public yet.
+              The sections about accounts, sites, AI-generated content and hosting will apply once it opens.
+              By using dropsite you agree to these terms.
             </p>
           </div>
 
@@ -112,7 +114,7 @@ export const TermsOfUse = () => {
 
           <div className="legal-contact">
             <h3>Questions About These Terms?</h3>
-            <p>Contact us at <a href="mailto:legal@dropsite.com">legal@dropsite.com</a></p>
+            <p>Contact us at <a href={mailTo('Terms of Use')}>{site.email}</a></p>
           </div>
         </div>
       </div>

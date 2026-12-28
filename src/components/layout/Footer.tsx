@@ -7,6 +7,7 @@ export const Footer = () => {
     {
       title: 'Product',
       links: [
+        { text: 'Products', href: '/products' },
         { text: 'Features', href: '/#features' },
         { text: 'How it works', href: '/#how-it-works' },
         // { text: 'Templates', href: '#' },
@@ -19,7 +20,8 @@ export const Footer = () => {
         { text: 'About', href: '/about' },
         // { text: 'Blog', href: '#' },
         // { text: 'Careers', href: '#' },
-        { text: 'Contact', href: '/contact' }
+        { text: 'Contact', href: '/contact' },
+        { text: 'Company Verification', href: '/verify' }
       ]
     }
     // {
@@ -54,7 +56,7 @@ export const Footer = () => {
               <img src="/logo.jpeg" alt="dropsite logo" className="footer-logo-img" />
               <h3>dropsite</h3>
             </div>
-            <p>Build stunning websites with AI-powered technology</p>
+            <p>An AI website builder. Not yet open to the public.</p>
             {/* Social media icons commented out
             <div className="social-links">
               <a href="#" aria-label="Facebook">

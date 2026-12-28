@@ -15,7 +15,16 @@ npm run dev
 
 # Build for production
 npm run build
+
+# Check the live site, or a local address passed as an argument
+node scripts/verify-site.mjs
 ```
+
+The build writes one finished HTML file per page (`scripts/prerender.mjs`), so every page can be
+read without JavaScript. Add a page in `src/lib/pages.ts` and give it a route in `src/App.tsx`.
+
+Company details live in `src/lib/site.ts`. What is live and what is planned lives in
+`src/lib/products.ts`, which the Products and Company Verification pages both read.
 
 ## ✨ Features
 
@@ -52,12 +61,11 @@ src/
 
 1. **Header** - Sticky glassmorphic navigation with mobile dropdown
 2. **Hero** - AI prompt input box with animated placeholders & suggestions
-3. **Stats** - Key platform metrics
-4. **Features** - 8 AI-powered features with modern cards
-5. **How It Works** - 3-step creation process
-6. **Pricing** - Free, Pro, and Enterprise tiers
-7. **Website Types** - 12 website templates & categories
-8. **CTA** - Engaging conversion section
+3. **Features** - 8 planned builder features
+4. **How It Will Work** - 3-step creation process
+5. **Pricing** - Planned Free, Pro, and Enterprise tiers
+6. **Website Types** - 12 website categories
+7. **CTA** - Engaging conversion section
 9. **Footer** - Brand links, legal policies, and contact info
 
 ## 🎯 Key Commands

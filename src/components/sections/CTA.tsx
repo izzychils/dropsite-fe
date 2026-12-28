@@ -9,7 +9,7 @@ export const CTA = () => {
         <div className="cta-content">
           <h2>Ready to build your dream website?</h2>
           <p className="cta-subtitle">
-            See how our AI-powered website builder turns your ideas into a stunning, live site in seconds.
+            Tell us what you want to build, and ask to see how dropsite is designed to do it.
           </p>
           <Link to="/request-demo" className="cta-button">
             Request a Demo

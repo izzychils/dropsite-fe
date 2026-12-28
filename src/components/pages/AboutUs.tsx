@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import './AboutUs.css'
 
 export const AboutUs = () => {
@@ -11,8 +12,9 @@ export const AboutUs = () => {
         <section className="about-section">
           <h2>What is dropsite?</h2>
           <p>
-            dropsite is an AI website builder that turns your ideas into stunning, fully functional websites in seconds. 
-            Describe what you want and our AI builds it; then refine it with simple drag-and-drop editing.
+            dropsite is an AI website builder. You describe the site you want in plain words, and dropsite is designed to
+            produce the pages, layout and copy for you to refine. The builder is not open to the public yet. You can read
+            about it here and <Link to="/request-demo">request a demo</Link>.
           </p>
         </section>
 
@@ -25,15 +27,15 @@ export const AboutUs = () => {
         </section>
 
         <section className="about-section">
-          <h2>How It Works</h2>
+          <h2>How It Will Work</h2>
           <div className="how-it-works-steps">
             <div className="step">
               <h3>1. Describe it</h3>
               <p>Tell dropsite about your business and the site you want, in plain words.</p>
             </div>
             <div className="step">
-              <h3>2. Let the AI build it</h3>
-              <p>dropsite generates the pages, layout, text and design for you in seconds.</p>
+              <h3>2. Get a first version</h3>
+              <p>dropsite generates the pages, layout, text and design from your description.</p>
             </div>
             <div className="step">
               <h3>3. Make it yours</h3>
@@ -64,7 +66,15 @@ export const AboutUs = () => {
         <section className="about-section promise">
           <h2>Our Promise</h2>
           <p>
-            Simple tools, quick results and full control over your site, with your content and ideas staying yours.
+            Simple tools and full control over your site, with your content and ideas staying yours.
+          </p>
+        </section>
+
+        <section className="about-section">
+          <h2>Where We Are Today</h2>
+          <p>
+            The <Link to="/products">Products</Link> page lists what is live and what is planned. The{' '}
+            <Link to="/verify">Company Verification</Link> page has our official company details.
           </p>
         </section>
       </div>

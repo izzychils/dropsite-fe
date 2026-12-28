@@ -37,7 +37,7 @@ export function WordRotate({
       display: 'inline',
       verticalAlign: 'baseline'
     }}>
-      <AnimatePresence mode="wait">
+      <AnimatePresence mode="wait" initial={false}>
         <motion.span
           key={words[index]}
           className={cn(className)}

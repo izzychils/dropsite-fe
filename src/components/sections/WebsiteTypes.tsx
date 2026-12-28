@@ -34,9 +34,9 @@ export const WebsiteTypes = () => {
     <section className="website-types">
       <div className="container">
         <div className="website-types-header">
-          <h2>Choose your website type</h2>
+          <h2>Websites dropsite is designed for</h2>
           <p className="website-types-subtitle">
-            Select from popular templates or start from scratch with AI
+            Tell us which one you need when you request a demo
           </p>
         </div>
 

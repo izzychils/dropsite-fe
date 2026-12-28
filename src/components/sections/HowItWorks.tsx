@@ -10,12 +10,12 @@ export const HowItWorks = () => {
     {
       number: '02',
       title: 'AI Builds It',
-      description: 'Watch as AI creates your website with all the features and design you requested'
+      description: 'The builder creates the pages, layout and copy from your description'
     },
     {
       number: '03',
       title: 'Optimize & Launch',
-      description: 'Use AI tools to optimize SEO, performance, and translate to multiple languages'
+      description: 'Edit the result, check SEO and speed, then publish or export the code'
     }
   ]
 
@@ -23,9 +23,9 @@ export const HowItWorks = () => {
     <section className="how-it-works" id="how-it-works">
       <div className="container">
         <div className="how-it-works-header">
-          <h2>How It Works</h2>
+          <h2>How It Will Work</h2>
           <p className="how-it-works-subtitle">
-            From idea to live website in three simple steps
+            From idea to live website in three steps, once the builder opens
           </p>
         </div>
 

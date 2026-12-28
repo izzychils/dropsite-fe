@@ -1,6 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/demo", "destination": "/request-demo", "permanent": false },
+    { "source": "/login", "destination": "/request-demo", "permanent": false },
+    { "source": "/signup", "destination": "/request-demo", "permanent": false }
   ]
 }

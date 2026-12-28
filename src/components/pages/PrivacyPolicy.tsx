@@ -1,116 +1,98 @@
+import { mailTo, site } from '@/lib/site'
 import './PrivacyPolicy.css'
 
 export const PrivacyPolicy = () => {
+  const email = <a href={mailTo('Privacy request')}>{site.email}</a>
+
   return (
     <div className="legal-page">
       <div className="container">
         <div className="legal-header">
           <h1>Privacy Policy</h1>
-          <p className="last-updated">Last Updated: December 2024</p>
+          <p className="last-updated">Last updated: {site.lastUpdated}</p>
         </div>
 
         <div className="legal-content">
           <div className="legal-intro">
             <p>
-              dropsite ("we", "us", "our"), collects and uses information to build and host your website. 
-              This policy explains what we collect, why, who sees it and your rights under the Nigeria Data Protection Act (NDPA).
+              This policy covers the dropsite website as it works today. The website builder is not open to the public
+              yet, so there are no accounts, no payments and no customer sites. We will update this page before that
+              changes.
             </p>
           </div>
 
           <section className="legal-section">
-            <h2>1. Information We Collect</h2>
-            <p><strong>Account data:</strong> Name, email address, phone number, business name, password (stored securely) and billing details.</p>
-            <p><strong>Prompts and project content:</strong> The descriptions you type, and the text, images, logos, layouts and files you add to your site.</p>
-            <p><strong>Site and visitor data:</strong> If your site collects information (for example contact forms or orders), we process what your visitors submit on your behalf, and basic analytics such as page views and device type.</p>
-            <p><strong>Payment data:</strong> Handled by our payment processors. We do not store full card details.</p>
-            <p><strong>Technical data:</strong> IP address, browser, device, log-in times and error logs.</p>
-          </section>
-
-          <section className="legal-section">
-            <h2>2. How We Use It</h2>
-            <ul>
-              <li>To generate, host, publish and edit your website.</li>
-              <li>To provide support, billing and account security.</li>
-              <li>To improve the product, including the quality of AI results, using de-identified or aggregated data. We do not use your private content to train AI models that other customers can access without your permission.</li>
-              <li>To prevent abuse and meet legal obligations.</li>
-              <li>To send service notices and, with your consent, product news.</li>
-            </ul>
-          </section>
-
-          <section className="legal-section">
-            <h2>3. Your Site Visitors</h2>
+            <h2>1. Who We Are</h2>
             <p>
-              You are the controller of the personal data your visitors give you through your website, and we process it for you. 
-              You must publish your own privacy notice on your site and have a lawful basis for collecting that data.
+              dropsite ("we", "us", "our") is based in {site.location}. For any privacy question, write to {email}.
             </p>
           </section>
 
           <section className="legal-section">
-            <h2>4. Who We Share It With</h2>
-            <p>We share data only with:</p>
+            <h2>2. What You Send Us</h2>
+            <p>
+              The demo request form does not store anything on this website. It opens an email in your own email app with
+              your name, email address, phone number and site idea filled in. We receive them only if you send that email.
+              The same applies when you write to us from the Contact page.
+            </p>
+            <p>We use what you send to reply to you, arrange a demo and keep a record of the conversation.</p>
+          </section>
+
+          <section className="legal-section">
+            <h2>3. What the Website Does Not Do</h2>
             <ul>
-              <li><strong>Service providers</strong> that help us run dropsite, such as hosting, AI processing, domain, email, analytics and payment providers, who must protect it and use it only on our instructions;</li>
-              <li><strong>Authorities</strong> when the law requires it; and</li>
-              <li><strong>In a business transfer</strong>, with notice to you.</li>
+              <li>It does not use analytics, advertising cookies or tracking pixels.</li>
+              <li>It does not ask for passwords, payment details or identity documents.</li>
+              <li>It does not send the idea you type on the homepage to an AI service. That text goes only into your demo request.</li>
             </ul>
+          </section>
+
+          <section className="legal-section">
+            <h2>4. Service Providers</h2>
+            <ul>
+              <li><strong>Hosting:</strong> our hosting provider processes technical data such as IP address, browser type and request time to deliver the website and keep it secure.</li>
+              <li><strong>Fonts:</strong> the website loads a typeface from Google Fonts, so your browser sends its IP address to Google.</li>
+              <li><strong>Email:</strong> our email provider stores the messages you send us.</li>
+            </ul>
+            <p>These providers may process data outside Nigeria.</p>
             <div className="legal-highlight">
               <p><strong>We do not sell your personal data.</strong></p>
             </div>
           </section>
 
           <section className="legal-section">
-            <h2>5. AI Processing</h2>
+            <h2>5. How Long We Keep It</h2>
             <p>
-              Your prompts and content may be sent to third-party AI providers to generate results. 
-              Please do not enter sensitive personal data, passwords or confidential secrets into prompts.
+              We keep emails for as long as we need them to deal with your request or to meet a legal duty. You can ask us
+              to delete them sooner.
             </p>
           </section>
 
           <section className="legal-section">
-            <h2>6. Security and Storage</h2>
-            <p>
-              We use encryption in transit, access controls and backups. Data may be processed outside Nigeria 
-              with protection equal to the NDPA standard.
-            </p>
-          </section>
-
-          <section className="legal-section">
-            <h2>7. Retention</h2>
-            <p>
-              We keep your data while your account is active and as long as needed for legal and billing purposes. 
-              You can delete your sites and account, after which we delete or anonymise your data within a reasonable time.
-            </p>
-          </section>
-
-          <section className="legal-section">
-            <h2>8. Your Rights</h2>
-            <p>You may ask to:</p>
+            <h2>6. Your Rights</h2>
+            <p>Under the Nigeria Data Protection Act you may ask to:</p>
             <ul>
-              <li>Access your data</li>
-              <li>Correct inaccurate information</li>
-              <li>Delete your data</li>
-              <li>Restrict processing</li>
-              <li>Export your data</li>
-              <li>Object to processing</li>
+              <li>Access, correct or delete your data</li>
+              <li>Restrict or object to how we use it</li>
+              <li>Receive a copy of it</li>
               <li>Withdraw consent</li>
               <li>Complain to the Nigeria Data Protection Commission</li>
             </ul>
-            <p><strong>To exercise your rights, email:</strong> privacy@dropsite.com</p>
           </section>
 
           <section className="legal-section">
-            <h2>9. Children</h2>
+            <h2>7. Children</h2>
             <p>dropsite is not for anyone under 18.</p>
           </section>
 
           <section className="legal-section">
-            <h2>10. Changes</h2>
-            <p>We may update this policy and will notify you in the product or by email.</p>
+            <h2>8. Changes</h2>
+            <p>When this policy changes, we will publish the new version here with a new date.</p>
           </section>
 
           <div className="legal-contact">
             <h3>Questions About Privacy?</h3>
-            <p>Contact us at <a href="mailto:privacy@dropsite.com">privacy@dropsite.com</a></p>
+            <p>Contact us at {email}</p>
           </div>
         </div>
       </div>

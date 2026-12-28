@@ -1,11 +1,19 @@
-import { Sparkles, Plus, Lightbulb, ArrowRight } from 'lucide-react'
-import { useState } from 'react'
+import { Sparkles, ArrowRight } from 'lucide-react'
+import { useState, type FormEvent } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { WordRotate } from '../ui/word-rotate'
 import { AnimatedPlaceholder } from '../ui/animated-placeholder'
 import './Hero.css'
 
 export const Hero = () => {
   const [inputValue, setInputValue] = useState('')
+  const navigate = useNavigate()
+
+  // The builder is not public yet, so an idea typed here starts a demo request.
+  const handleSubmit = (event: FormEvent) => {
+    event.preventDefault()
+    navigate('/request-demo', { state: { idea: inputValue.trim() } })
+  }
   
   const suggestions = [
     'a modern portfolio website',
@@ -37,7 +45,7 @@ export const Hero = () => {
         <div className="hero-content">
           <div className="hero-badge">
             <Sparkles />
-            <span>AI Powered Website Builder</span>
+            <span>AI website builder, not yet open to the public</span>
           </div>
 
           <h1>
@@ -52,17 +60,18 @@ export const Hero = () => {
           </h1>
 
           <p className="hero-subtitle">
-            Transform your ideas into stunning, fully-functional websites in seconds.
+            Describe the site you want, and dropsite is designed to turn it into pages, layout and copy.
             <br />
-            Just describe what you want, and our AI builds it.
+            Start with your idea and request a demo.
           </p>
 
           <div className="hero-input-wrapper">
-            <div className="hero-input-container">
+            <form className="hero-input-container" onSubmit={handleSubmit}>
               <div className="hero-input-placeholder-wrapper">
                 <input
                   type="text"
                   className="hero-input"
+                  aria-label="Describe the website you want"
                   value={inputValue}
                   onChange={(e) => setInputValue(e.target.value)}
                 />
@@ -77,17 +86,11 @@ export const Hero = () => {
                 )}
               </div>
               <div className="hero-input-actions">
-                <button className="icon-btn" aria-label="Add attachment">
-                  <Plus size={20} />
-                </button>
-                <button className="icon-btn" aria-label="Get suggestions">
-                  <Lightbulb size={20} />
-                </button>
-                <button className="icon-btn primary" aria-label="Generate">
+                <button type="submit" className="icon-btn primary" aria-label="Request a demo with this idea">
                   <ArrowRight size={20} />
                 </button>
               </div>
-            </div>
+            </form>
           </div>
 
           <div className="hero-suggestions">

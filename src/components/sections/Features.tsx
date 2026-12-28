@@ -6,49 +6,49 @@ export const Features = () => {
     {
       icon: <Search />,
       title: 'AI SEO Optimizer',
-      description: 'Automatically optimize your website for search engines with AI-powered recommendations',
+      description: 'Recommendations that help your website rank, from page titles to structure.',
       color: '#6366f1'
     },
     {
       icon: <Languages />,
       title: 'Website Translator',
-      description: 'Translate your entire website into 50+ languages instantly with AI and smart automation tools.',
+      description: 'Translate your entire website into other languages without rebuilding it.',
       color: '#8b5cf6'
     },
     {
       icon: <Gauge />,
       title: 'Performance Optimizer',
-      description: 'Boost website speed and Core Web Vitals automatically with AI optimization tools.',
+      description: 'Find what slows a page down and improve its Core Web Vitals.',
       color: '#06b6d4'
     },
     {
       icon: <AlertCircle />,
       title: 'Error Detection',
-      description: 'Scan and automatically fix broken links, missing images, and layout errors across your website.',
+      description: 'Scan for broken links, missing images and layout errors across your website.',
       color: '#ef4444'
     },
     {
       icon: <Wand2 />,
       title: 'AI-Driven Development',
-      description: 'Describe your idea, and our AI will understand the context to create a complete application instantly.',
+      description: 'Describe your idea and get a complete first version to edit.',
       color: '#6c5ce7'
     },
     {
       icon: <Eye />,
       title: 'Live Preview',
-      description: 'Watch your project come to life in real time as AI builds it - no waiting, no refreshing.',
+      description: 'See each change to your project as it is made.',
       color: '#00cec9'
     },
     {
       icon: <Code />,
       title: 'Integrated Code Editor',
-      description: 'A powerful Monaco editor with syntax highlighting, file explorer, and intelligent code completion.',
+      description: 'Edit the generated code in the browser, with syntax highlighting and a file explorer.',
       color: '#10b981'
     },
     {
       icon: <Rocket />,
       title: 'Build & Launch',
-      description: 'Host your app on our platform or export the code to deploy it anywhere you like.',
+      description: 'Host your site with dropsite or export the code to deploy it anywhere you like.',
       color: '#f59e0b'
     }
   ]
@@ -57,9 +57,9 @@ export const Features = () => {
     <section className="features" id="features">
       <div className="container">
         <div className="features-header">
-          <h2>AI-Powered Features</h2>
+          <h2>Planned Features</h2>
           <p className="features-subtitle">
-            Advanced tools to build, optimize, and scale your website
+            What the builder is designed to do. These features are not open to the public yet.
           </p>
         </div>
 

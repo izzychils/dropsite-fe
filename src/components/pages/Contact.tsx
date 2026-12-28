@@ -1,44 +1,38 @@
 import { Mail, Phone, MessageCircle, CreditCard, Shield, AlertCircle, Scale } from 'lucide-react'
+import { mailTo, site } from '@/lib/site'
 import './Contact.css'
 
 export const Contact = () => {
   const contactOptions = [
     {
       icon: <MessageCircle />,
-      title: 'Product Help and Technical Support',
-      email: 'support@dropsite.com',
+      title: 'Product Questions',
+      subject: 'Product question',
       phone: '0800 662 5000',
-      description: 'Get help with building your site, troubleshooting issues, or technical questions'
+      description: 'Ask what dropsite does today, what is planned, or about a demo you requested'
     },
     {
       icon: <CreditCard />,
       title: 'Sales and Business Plans',
-      email: 'sales@dropsite.com',
-      description: 'Interested in Enterprise plans or custom solutions? Our sales team is here to help'
-    },
-    {
-      icon: <CreditCard />,
-      title: 'Billing and Subscriptions',
-      email: 'billing@dropsite.com',
-      description: 'Questions about your subscription, invoices, or payment methods'
+      subject: 'Sales enquiry',
+      description: 'Interested in using dropsite for your business or agency? Tell us what you need'
     },
     {
       icon: <Shield />,
       title: 'Privacy and Data Requests',
-      email: 'privacy@dropsite.com',
-      note: 'Use subject line: "Data Request"',
+      subject: 'Data request',
       description: 'Exercise your data rights or ask questions about how we handle your information'
     },
     {
       icon: <AlertCircle />,
-      title: 'Report Abuse or Takedown Request',
-      email: 'abuse@dropsite.com',
-      description: 'Report content that violates our terms or submit a legal takedown request'
+      title: 'Report Misuse of Our Name',
+      subject: 'Misuse report',
+      description: 'Tell us about a message, site or offer that uses the dropsite name without permission'
     },
     {
       icon: <Scale />,
       title: 'Legal Notices',
-      email: 'legal@dropsite.com',
+      subject: 'Legal notice',
       description: 'Send legal correspondence or formal notices'
     }
   ]
@@ -48,7 +42,7 @@ export const Contact = () => {
       <div className="container">
         <div className="contact-header">
           <h1>Contact Us</h1>
-          <p>Questions about building your site, your account or a partnership? We would love to hear from you.</p>
+          <p>Questions about dropsite, a demo or a partnership? We would love to hear from you.</p>
         </div>
 
         <div className="contact-grid">
@@ -60,18 +54,15 @@ export const Contact = () => {
               <h3>{option.title}</h3>
               <p className="contact-description">{option.description}</p>
               <div className="contact-details">
-                <a href={`mailto:${option.email}`} className="contact-email">
+                <a href={mailTo(option.subject)} className="contact-email">
                   <Mail size={16} />
-                  {option.email}
+                  {site.email}
                 </a>
                 {option.phone && (
                   <a href={`tel:${option.phone.replace(/\s+/g, '')}`} className="contact-phone">
                     <Phone size={16} />
                     {option.phone}
                   </a>
-                )}
-                {option.note && (
-                  <p className="contact-note">{option.note}</p>
                 )}
               </div>
             </div>
@@ -82,26 +73,26 @@ export const Contact = () => {
           <h2>Company Information</h2>
           <div className="company-details">
             <div className="company-detail-item">
-              <strong>Location:</strong> Rivers State, Nigeria
+              <strong>Location:</strong> {site.location}
             </div>
             <div className="company-detail-item">
-              <strong>Registered Address:</strong> Rivers State, Nigeria
+              <strong>Business Email:</strong> <a href={mailTo('Enquiry')}>{site.email}</a>
             </div>
             <div className="company-detail-item">
               <strong>Support Hours:</strong> Monday to Saturday, 8:00 am to 7:00 pm WAT
             </div>
             <div className="company-detail-item">
-              <strong>Website:</strong> <a href="https://dropsite.com">dropsite.com</a>
+              <strong>Website:</strong> <a href={site.url}>www.{site.domain}</a>
             </div>
           </div>
         </div>
 
         <div className="contact-tips">
-          <h3>Tips for Faster Support</h3>
+          <h3>Tips for a Faster Reply</h3>
           <ul>
-            <li>Include your account email in your message</li>
-            <li>If relevant, include your site address or project name</li>
-            <li>Describe the issue in detail with screenshots if possible</li>
+            <li>Say what kind of website you want to build</li>
+            <li>If you requested a demo, use the same email address</li>
+            <li>Include your current site address if you have one</li>
             <li><strong>Never send your password</strong> - we will never ask for it</li>
           </ul>
         </div>

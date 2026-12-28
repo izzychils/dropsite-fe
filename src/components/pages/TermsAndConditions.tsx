@@ -1,3 +1,4 @@
+import { mailTo, site } from '@/lib/site'
 import './PrivacyPolicy.css'
 
 export const TermsAndConditions = () => {
@@ -6,19 +7,20 @@ export const TermsAndConditions = () => {
       <div className="container">
         <div className="legal-header">
           <h1>Terms and Conditions</h1>
-          <p className="last-updated">Last Updated: December 2024</p>
+          <p className="last-updated">Last updated: {site.lastUpdated}</p>
         </div>
 
         <div className="legal-content">
           <div className="legal-intro">
             <p>
-              These Terms and Conditions are the commercial agreement between you and dropsite. 
-              They apply with the Terms of Use and Privacy Policy.
+              No dropsite plan is on sale yet, and we do not take payments. These are the commercial terms we plan to use
+              once plans open. They will apply with the Terms of Use and Privacy Policy, and we will confirm the final
+              version before anyone pays.
             </p>
           </div>
 
           <section className="legal-section">
-            <h2>1. Plans and Fees</h2>
+            <h2>1. Planned Plans and Fees</h2>
             <p>dropsite may offer free and paid plans. The features, limits and prices of each plan are shown on our pricing page or in your order.</p>
             
             <h3>Free Plan - $0/month</h3>
@@ -164,7 +166,7 @@ export const TermsAndConditions = () => {
 
           <div className="legal-contact">
             <h3>Questions About Pricing or Billing?</h3>
-            <p>Contact us at <a href="mailto:billing@dropsite.com">billing@dropsite.com</a></p>
+            <p>Contact us at <a href={mailTo('Pricing question')}>{site.email}</a></p>
           </div>
         </div>
       </div>
